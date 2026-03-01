@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Velmora — Contact</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header header-dark">
+    <a href="index.html" class="logo">Velmora</a>
+    <nav class="nav">
+      <a href="index.html#women" class="nav-link">Women</a>
+      <a href="index.html#men" class="nav-link">Men</a>
+      <a href="index.html#kids" class="nav-link">Kids</a>
+    </nav>
+  </header>
+
+  <main class="section" style="padding-top: 7rem;">
+    <div class="help-wrap">
+      <div class="help-card">
+        <h3>Contact customer service</h3>
+        <p>If you need help with orders, returns, or product questions, reach out below.</p>
+
+        <div class="product-grid" style="margin-top: 1rem;">
+          <article class="product-card" style="padding: 1.25rem;">
+            <h4>Email</h4>
+            <p class="product-price"><a class="help-link" href="mailto:support@velmora.com">support@velmora.com</a></p>
+          </article>
+          <article class="product-card" style="padding: 1.25rem;">
+            <h4>Phone</h4>
+            <p class="product-price"><a class="help-link" href="tel:+919819698650">+91 9819698650</a></p>
+          </article>
+          <article class="product-card" style="padding: 1.25rem;">
+            <h4>Hours</h4>
+            <p class="product-price">Mon–Sat, 10:00 AM – 7:00 PM</p>
+          </article>
+        </div>
+
+        <div style="height: 1.25rem;"></div>
+
+        <h4>Send a message</h4>
+        <form id="contactForm" style="margin-top: 0.75rem; display: grid; gap: 0.75rem;">
+          <input type="text" id="contactName" placeholder="Your name" required style="padding: 0.85rem 0.9rem; border-radius: 6px; border: 1px solid rgba(0,0,0,0.15);">
+          <input type="email" id="contactEmail" placeholder="Your email" required style="padding: 0.85rem 0.9rem; border-radius: 6px; border: 1px solid rgba(0,0,0,0.15);">
+          <input type="text" id="contactSubject" placeholder="Subject" required style="padding: 0.85rem 0.9rem; border-radius: 6px; border: 1px solid rgba(0,0,0,0.15);">
+          <textarea id="contactMessage" placeholder="How can we help?" required rows="5" style="padding: 0.85rem 0.9rem; border-radius: 6px; border: 1px solid rgba(0,0,0,0.15); resize: vertical;"></textarea>
+          <button type="submit" class="cookie-btn primary">Send message</button>
+          <p id="contactStatus" style="margin: 0; color: var(--color-text-muted);"></p>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer footer-hm">
+    <div class="footer-bottom">
+      <a href="index.html" class="footer-logo">Velmora</a>
+      <p class="footer-copyright">The content of this site is copyright-protected and is the property of Velmora.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const form = document.getElementById('contactForm');
+      const status = document.getElementById('contactStatus');
+
+      if (!form) return;
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const name = document.getElementById('contactName')?.value || '';
+        const email = document.getElementById('contactEmail')?.value || '';
+        const subject = document.getElementById('contactSubject')?.value || '';
+        const message = document.getElementById('contactMessage')?.value || '';
+
+        const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+        const mailto = `mailto:support@velmora.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+        if (status) status.textContent = 'Opening your email app…';
+        window.location.href = mailto;
+      });
+    })();
+  </script>
+</body>
+</html>

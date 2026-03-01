@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Velmora — Women, Men & Kids</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wgh@0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header header-dark">
+    <a href="#" class="logo">Velmora</a>
+    <nav class="nav">
+      <a href="#women" class="nav-link">Women</a>
+      <a href="#men" class="nav-link">Men</a>
+      <a href="#kids" class="nav-link">Kids</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="icon-btn" id="searchToggle" aria-label="Search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <button type="button" class="icon-btn" id="userToggle" aria-label="Account" title="Account">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </button>
+      <button type="button" class="icon-btn" id="wishlistToggle" aria-label="Wishlist">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span class="badge" id="wishlistCount">0</span>
+      </button>
+      <button type="button" class="icon-btn" id="cartToggle" aria-label="Cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="badge" id="cartCount">0</span>
+      </button>
+      <span class="user-state">
+        <button type="button" class="btn-login btn-login-text hidden" id="logoutBtn">Logout</button>
+      </span>
+    </div>
+  </header>
+
+  <!-- Search overlay -->
+  <div class="overlay search-overlay" id="searchOverlay" aria-hidden="true">
+    <div class="search-box">
+      <input type="search" class="search-input" id="searchInput" placeholder="Search Women, Men, Kids..." autocomplete="off">
+      <button type="button" class="search-close" id="searchClose" aria-label="Close search">&times;</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+
+  <!-- Login modal -->
+  <div class="overlay modal-overlay" id="loginOverlay" aria-hidden="true">
+    <div class="modal">
+      <h3 class="modal-title">Login to Velmora</h3>
+      <form class="login-form" id="loginForm">
+        <label for="loginEmail">Email</label>
+        <input type="email" id="loginEmail" placeholder="you@example.com" required>
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" placeholder="••••••••" required>
+        <button type="submit" class="btn-primary">Login</button>
+      </form>
+      <button type="button" class="modal-close" id="loginClose" aria-label="Close">&times;</button>
+    </div>
+  </div>
+
+  <!-- Cart drawer -->
+  <div class="drawer cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <h3>Your Cart</h3>
+      <button type="button" class="drawer-close" id="cartClose" aria-label="Close">&times;</button>
+    </div>
+    <div class="drawer-body" id="cartItems">
+      <p class="drawer-empty" id="cartEmpty">Your cart is empty.</p>
+    </div>
+    <div class="drawer-footer hidden" id="cartFooter">
+      <p class="cart-total">Total: <strong id="cartTotal">$0</strong></p>
+      <button type="button" class="btn-primary btn-checkout">Checkout</button>
+    </div>
+  </div>
+
+  <!-- Wishlist drawer -->
+  <div class="drawer wishlist-drawer" id="wishlistDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <h3>Wishlist</h3>
+      <button type="button" class="drawer-close" id="wishlistClose" aria-label="Close">&times;</button>
+    </div>
+    <div class="drawer-body" id="wishlistItems">
+      <p class="drawer-empty" id="wishlistEmpty">Your wishlist is empty.</p>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+
+  <!-- Region / country selector modal -->
+  <div class="overlay modal-overlay region-overlay" id="regionOverlay" aria-hidden="true">
+    <div class="modal region-modal">
+      <h3 class="modal-title">Select your country / region</h3>
+      <input type="text" class="region-search" id="regionSearch" placeholder="Search country..." autocomplete="off">
+      <div class="region-list-wrap">
+        <ul class="region-list" id="regionList"></ul>
+      </div>
+      <button type="button" class="modal-close" id="regionClose" aria-label="Close">&times;</button>
+    </div>
+  </div>
+
+  <main>
+    <section id="women" class="section section-women" data-category="women">
+      <div class="section-content">
+        <h2 class="section-title">Women</h2>
+        <p class="section-tagline">Curated styles for every moment.</p>
+      </div>
+      <div class="products-wrap">
+        <div class="product-grid">
+          <article class="product-card" data-id="w1" data-name="Silk Blouse" data-price="89" data-category="women">
+            <div class="product-img" style="background-image: url(assets/silk-blouse.png);"></div>
+            <h4>Silk Blouse</h4>
+            <p class="product-price">$89</p>
+            <div class="product-actions">
+              <button type="button" class="btn-wishlist" aria-label="Add to wishlist">♡</button>
+              <button type="button" class="btn-cart">Add to Cart</button>
+            </div>
+          </article>
+          <article class="product-card" data-id="w2" data-name="Wool Coat" data-price="199" data-category="women">
+            <div class="product-img" style="background-image: url(https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=400&q=80);"></div>
+            <h4>Wool Coat</h4>
+            <p class="product-price">$199</p>
+            <div class="product-actions">
+              <button type="button" class="btn-wishlist" aria-label="Add to wishlist">♡</button>
+              <button type="button" class="btn-cart">Add to Cart</button>
+            </div>
+          </article>
+          <article class="product-card" data-id="w3" data-name="Linen Dress" data-price="129" data-category="women">
+            <div class="product-img" style="background-image: url(https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400&q=80);"></div>
+            <h4>Linen Dress</h4>
+            <p class="product-price">$129</p>
+            <div class="product-actions">
+              <button type="button" class="btn-wishlist" aria-label="Add to wishlist">♡</button>
+              <button type="button" class="btn-cart">Add to Cart</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="men" class="section section-men" data-category="men">
+      <div class="section-content">
+        <h2 class="section-title">Men</h2>
+        <p class="section-tagline">Refined essentials, built to last.</p>
+      </div>
+      <div class="products-wrap">
+        <div class="product-grid">
+          <article class="product-card" data-id="m1" data-name="Oxford Shirt" data-price="79" data-category="men">
+            <div class="product-img" style="background-image: url(https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400&q=80);"></div>
+            <h4>Oxford Shirt</h4>
+            <p class="product-price">$79</p>
+            <div class="product-actions">
+              <button type="button" class="btn-wishlist" aria-label="Add to wishlist">♡</button>
+              <button type="button" class="btn-cart">Add to Cart</button>
+            </div>
+          </article>
+          <article class="product-card" data-id="m2" data-name="Chino Trousers" data-price="95" data-category="men">
+            <div class="product-img" style="background-image: url(https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=400&q=80);"></div>
+            <h4>Chino Trousers</h4>
+            <p class="product-price">$95</p>
+            <div class="product-actions">
+              <button type="button" class="btn-wishlist" aria-label="Add to wishlist">♡</button>
+              <button type="button" class="btn-cart">Add to Cart</button>
+            </div>
+          </article>
+          <article class="product-card" data-id="m3" data-name="Leather Jacket" data-price="249" data-category="men">
+            <div class="product-img" style="background-image: url(https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&q=80);"></div>
+            <h4>Leather Jacket</h4>
+            <p class="product-price">$249</p>
+            <div class="product-actions">
+              <button type="button" class="btn-wishlist" aria-label="Add to wishlist">♡</button>
+              <button type="button" class="btn-cart">Add to Cart</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="kids" class="section section-kids" data-category="kids">
+      <div class="section-content">
+        <h2 class="section-title">Kids</h2>
+        <p class="section-tagline">Playful, comfortable, and fun.</p>
+      </div>
+      <div class="products-wrap">
+        <div class="product-grid">
+          <article class="product-card" data-id="k1" data-name="Cotton Tee" data-price="24" data-category="kids">
+            <div class="product-img" style="background-image: url(https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=400&q=80);"></div>
+            <h4>Cotton Tee</h4>
+            <p class="product-price">$24</p>
+            <div class="product-actions">
+              <button type="button" class="btn-wishlist" aria-label="Add to wishlist">♡</button>
+              <button type="button" class="btn-cart">Add to Cart</button>
+            </div>
+          </article>
+          <article class="product-card" data-id="k2" data-name="Hoodie" data-price="45" data-category="kids">
+            <div class="product-img" style="background-image: url(./assets/hoodie.png);"></div>
+            <h4>Hoodie</h4>
+            <p class="product-price">$45</p>
+            <div class="product-actions">
+              <button type="button" class="btn-wishlist" aria-label="Add to wishlist">♡</button>
+              <button type="button" class="btn-cart">Add to Cart</button>
+            </div>
+          </article>
+          <article class="product-card" data-id="k3" data-name="Denim Overalls" data-price="52" data-category="kids">
+            <div class="product-img" style="background-image: url('./assets/denim overalls.png');"></div>
+            <h4>Denim Overalls</h4>
+            <p class="product-price">$52</p>
+            <div class="product-actions">
+              <button type="button" class="btn-wishlist" aria-label="Add to wishlist">♡</button>
+              <button type="button" class="btn-cart">Add to Cart</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer footer-hm">
+    <div class="footer-main">
+      <div class="footer-col">
+        <h4 class="footer-heading">Shop</h4>
+        <ul>
+          <li><a href="#women">Women</a></li>
+          <li><a href="#men">Men</a></li>
+          <li><a href="#kids">Kids</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-heading">Help</h4>
+        <ul>
+          <li><a href="customer-service.html">Customer Service</a></li>
+          <li><a href="my-velmora.html">My Velmora</a></li>
+          <li><a href="find-a-store.html">Find a Store</a></li>
+          <li><a href="legal-privacy.html">Legal & Privacy</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="secure-shopping.html">Secure Shopping</a></li>
+          <li><a href="cookie-notice.html">Cookie Notice</a></li>
+          <li><a href="cookie-settings.html">Cookie Settings</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <a href="index.html" class="footer-logo">Velmora</a>
+      <div class="footer-region">
+        <span id="regionDisplay">India (₹)</span>
+        <button type="button" class="region-change-btn" id="regionChangeBtn">Change region</button>
+      </div>
+      <p class="footer-copyright">The content of this site is copyright-protected and is the property of Velmora.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+        <a href="#" aria-label="Pinterest"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.669.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="countries.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

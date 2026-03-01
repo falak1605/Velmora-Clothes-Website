@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Velmora — Cookie Notice</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header header-dark">
+    <a href="index.html" class="logo">Velmora</a>
+    <nav class="nav">
+      <a href="index.html#women" class="nav-link">Women</a>
+      <a href="index.html#men" class="nav-link">Men</a>
+      <a href="index.html#kids" class="nav-link">Kids</a>
+    </nav>
+  </header>
+
+  <main class="section" style="padding-top: 7rem;">
+    <div class="help-wrap">
+      <div class="help-card">
+        <h3>Before you start shopping</h3>
+        <p>
+          We use first- and third-party cookies including other tracking technologies from third party publishers to give you the full
+          functionality of our website, customize your user experience, perform analytics and deliver personalized advertising on our websites
+          and newsletters across internet and via social media platforms.
+        </p>
+        <p>
+          For that purpose, we collect information about user, browsing patterns and device.
+        </p>
+        <p>
+          By clicking “Accept all”, you accept and agree that we share this information with third parties, such as our advertising partners.
+          By choosing “Only required cookies”, optional cookies are blocked.
+          Click on “Cookies and services settings” to customize your options.
+        </p>
+
+        <p>
+          <a class="help-link" href="cookie-notice.html">Cookie and data sharing notice</a>
+        </p>
+
+        <div class="cookie-actions">
+          <button type="button" class="cookie-btn primary" id="cookieAcceptAll">Accept all</button>
+          <button type="button" class="cookie-btn" id="cookieOpenSettings">Cookies and services settings</button>
+          <button type="button" class="cookie-btn" id="cookieRequired">Only required cookies</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer footer-hm">
+    <div class="footer-bottom">
+      <a href="index.html" class="footer-logo">Velmora</a>
+      <p class="footer-copyright">The content of this site is copyright-protected and is the property of Velmora.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const KEY = 'velmora_cookie_prefs';
+
+      function save(prefs) {
+        try {
+          localStorage.setItem(KEY, JSON.stringify({
+            essential: true,
+            analytics: !!prefs.analytics,
+            marketing: !!prefs.marketing,
+            updatedAt: Date.now()
+          }));
+        } catch (_) {}
+      }
+
+      const acceptAll = document.getElementById('cookieAcceptAll');
+      const required = document.getElementById('cookieRequired');
+      const openSettings = document.getElementById('cookieOpenSettings');
+
+      if (acceptAll) acceptAll.addEventListener('click', function () {
+        save({ analytics: true, marketing: true });
+        window.location.href = 'index.html';
+      });
+
+      if (required) required.addEventListener('click', function () {
+        save({ analytics: false, marketing: false });
+        window.location.href = 'index.html';
+      });
+
+      if (openSettings) openSettings.addEventListener('click', function () {
+        window.location.href = 'cookie-settings.html';
+      });
+    })();
+  </script>
+</body>
+</html>
